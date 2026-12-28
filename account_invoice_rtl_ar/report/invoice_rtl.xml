@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Arabic RTL invoice layout (Cairo font).
+
+        Inherits the standard account.report_invoice_document so the existing
+        "Print -> Invoice" action keeps working unchanged.
+
+        Structure (right -> left):
+          1. Header band : [invoice meta box] (right)   [company logo + company block] (left)
+          2. Customer box: one bordered row - name | phone | area
+          3. Items table : م، كود الصنف، اسم المنتج، الكمية، سعر القطعة (بعد الخصم)، الإجمالي
+          4. Totals      : standard tax totals, right aligned
+          5. Footer band : optional note (system parameter account_invoice_rtl_ar.footer_note)
+                           and the company contact line
+    -->
+    <template id="report_invoice_document_rtl"
+              inherit_id="account.report_invoice_document"
+              priority="99">
+
+        <xpath expr="//t[@t-call='web.external_layout']/div[@class='row']" position="replace"/>
+
+        <xpath expr="//div[@class='mt-5 clearfix']" position="replace">
+            <div dir="rtl" class="inv-rtl">
+
+                <style>
+                    /* Cairo (Arabic + Latin, SIL Open Font License 1.1) - shipped with this module.
+                       If it is also installed as a system font it resolves either way. */
+                    @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400;
+                                 src: url('/account_invoice_rtl_ar/static/src/fonts/Cairo-Regular.ttf') format('truetype'); }
+                    @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 700;
+                                 src: url('/account_invoice_rtl_ar/static/src/fonts/Cairo-Bold.ttf') format('truetype'); }
+
+                    .inv-rtl { direction: rtl; text-align: right;
+                               font-family: 'Cairo', 'DejaVu Sans', sans-serif;
+                               color: #111; font-size: 12px; line-height: 1.45; }
+
+                    /* ---- header band ---- */
+                    .inv-rtl table.inv-band { width: 100%; border-collapse: collapse;
+                                              margin-bottom: 12px; }
+                    .inv-rtl table.inv-band > tbody > tr > td { vertical-align: top; padding: 0; }
+                    .inv-rtl .inv-metacell { width: 42%; }
+                    .inv-rtl .inv-cocell { width: 58%; padding-right: 14px !important; }
+
+                    /* invoice meta box */
+                    .inv-rtl table.inv-meta { width: 100%; border-collapse: collapse;
+                                              border: 1.5px solid #111; }
+                    .inv-rtl table.inv-meta .inv-meta-title {
+                        background: #111; color: #fff; font-weight: bold;
+                        font-size: 15px; text-align: center; padding: 6px 8px;
+                        letter-spacing: 1px; }
+                    .inv-rtl table.inv-meta td { border: 1px solid #111; padding: 6px 8px; }
+                    .inv-rtl table.inv-meta .inv-lbl { width: 46%; font-weight: bold;
+                                                       background: #f2f2f2; }
+
+                    /* company block */
+                    .inv-rtl table.inv-co { width: 100%; border-collapse: collapse; }
+                    .inv-rtl table.inv-co td { vertical-align: middle; border: 0;
+                                               padding: 0; }
+                    .inv-rtl .inv-co-logo { width: 132px; text-align: left; }
+                    .inv-rtl .inv-co-logo img { height: 40px; width: auto; }
+                    .inv-rtl .inv-co-name { font-size: 17px; font-weight: bold;
+                                            margin-bottom: 3px; }
+                    .inv-rtl .inv-co-line { line-height: 1.55; }
+
+                    /* pharmacy box */
+                    .inv-rtl table.inv-cust { width: 100%; border-collapse: collapse;
+                                              margin-bottom: 12px; }
+                    .inv-rtl table.inv-cust td { border: 1px solid #111;
+                                                 padding: 6px 8px; vertical-align: middle; }
+                    .inv-rtl table.inv-cust .inv-sec {
+                        background: #f2f2f2; font-weight: bold; }
+
+                    /* items table */
+                    .inv-rtl table.inv-lines { width: 100%; border-collapse: collapse;
+                                               margin-top: 2px; }
+                    .inv-rtl table.inv-lines th,
+                    .inv-rtl table.inv-lines td { border: 1px solid #111;
+                                                  padding: 6px; vertical-align: top; }
+                    .inv-rtl table.inv-lines thead th { background: #f2f2f2;
+                                                        font-weight: bold; text-align: center; }
+                    .inv-rtl table.inv-lines tr { page-break-inside: avoid; }
+                    .inv-rtl table.inv-lines thead { display: table-header-group; }
+                    .inv-rtl .inv-c { text-align: center; white-space: nowrap; }
+                    .inv-rtl .inv-r { text-align: right; }
+
+                    /* totals */
+                    .inv-rtl .inv-totals { width: 46%; margin-top: 12px;
+                                           margin-right: 0; margin-left: auto;
+                                           border-collapse: collapse; }
+                    .inv-rtl .inv-totals td { padding: 4px 8px; }
+                    .inv-rtl .inv-totals tr.border-black td { border-top: 1px solid #111; }
+                    .inv-rtl .inv-totals tr.o_total td { font-weight: bold; background: #f2f2f2; }
+
+                    /* footer band */
+                    .inv-rtl table.inv-foot { width: 100%; border-collapse: collapse;
+                                              margin-top: 22px; border-top: 1.5px solid #111; }
+                    .inv-rtl table.inv-foot td { vertical-align: middle; padding: 10px 0 0 0;
+                                                 border: 0; }
+                    .inv-rtl .inv-foot-note { font-weight: bold; text-align: right; }
+                    .inv-rtl .inv-foot-contact { font-size: 11px; color: #444; margin-top: 3px; }
+
+                    /* list price before the line discount, under the net unit price */
+                    .inv-rtl .inv-was { font-size: 8px; color: #777; line-height: 1.1; }
+                    .inv-rtl .inv-was span:first-child { text-decoration: line-through; }
+                    .inv-rtl .inv-was-pct { margin-inline-start: 5px; }
+                </style>
+
+                <!-- 1) header band -->
+                <table class="inv-band">
+                    <tbody>
+                        <tr>
+                            <td class="inv-metacell">
+                                <table class="inv-meta">
+                                    <tr>
+                                        <td class="inv-meta-title" colspan="2">فاتورة</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="inv-lbl">كود الفاتورة</td>
+                                        <td><span t-out="o.invoice_origin or o.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="inv-lbl">تاريخ الإصدار</td>
+                                        <td><span t-if="o.invoice_date" t-field="o.invoice_date"/></td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td class="inv-cocell">
+                                <table class="inv-co">
+                                    <tbody>
+                                        <tr>
+                                            <td class="inv-co-logo">
+                                                <img t-if="o.company_id.logo"
+                                                     t-att-src="image_data_uri(o.company_id.logo)"
+                                                     t-att-alt="o.company_id.name"/>
+                                            </td>
+                                            <td>
+                                                <div class="inv-co-name" t-out="o.company_id.name"/>
+                                                <t t-set="inv_addr" t-value="' - '.join(x for x in (o.company_id.city, o.company_id.street) if x)"/>
+                                                <div class="inv-co-line" t-if="inv_addr" t-out="inv_addr"/>
+                                                <div class="inv-co-line" t-if="o.company_id.phone">هاتف: <span dir="ltr" style="unicode-bidi:isolate;" t-out="o.company_id.phone"/></div>
+                                                <div class="inv-co-line" t-if="o.company_id.mobile"><span dir="ltr" style="unicode-bidi:isolate;" t-out="o.company_id.mobile"/></div>
+                                                <t t-set="inv_web" t-value="' · '.join(x for x in (o.company_id.email, o.company_id.website) if x)"/>
+                                                <div class="inv-co-line" t-if="inv_web" t-out="inv_web"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- 2) customer box - one compact row -->
+                <table class="inv-cust">
+                    <tr>
+                        <td class="inv-sec" colspan="6">بيانات العميل</td>
+                    </tr>
+                    <tr>
+                        <td class="inv-lbl" style="width:12%;">اسم العميل</td>
+                        <td style="width:28%;"><span t-field="o.partner_id.name"/></td>
+                        <td class="inv-lbl" style="width:10%;">رقم الهاتف</td>
+                        <td style="width:20%;"><span dir="ltr" style="unicode-bidi:isolate;" t-out="o.partner_id.phone or ''"/></td>
+                        <td class="inv-lbl" style="width:8%;">المنطقة</td>
+                        <td style="width:22%;">
+                            <t t-if="o.partner_id.city">
+                                <span t-out="o.partner_id.city"/>
+                            </t>
+                            <t t-elif="o.partner_id.state_id">
+                                <span t-out="o.partner_id.state_id.name"/>
+                            </t>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- 3) product lines -->
+                <t t-set="inv_lines"
+                   t-value="o.invoice_line_ids.filtered(lambda l: l.display_type == 'product').sorted(lambda l: (l.sequence, l.id))"/>
+                <table class="inv-lines">
+                    <thead>
+                        <tr>
+                            <th style="width:6%;">م</th>
+                            <th style="width:18%;">كود الصنف</th>
+                            <th style="width:34%;">اسم المنتج</th>
+                            <th style="width:12%;">الكمية</th>
+                            <th style="width:15%;">سعر القطعة</th>
+                            <th style="width:15%;">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="inv_idx" t-value="0"/>
+                        <t t-foreach="inv_lines" t-as="line">
+                            <t t-set="inv_idx" t-value="inv_idx + 1"/>
+                            <tr>
+                                <td class="inv-c"><span t-out="inv_idx"/></td>
+                                <td class="inv-c">
+                                    <span t-out="line.product_id.default_code or ''"/>
+                                </td>
+                                <td class="inv-r">
+                                    <span t-out="line.product_id.name or line.name or ''"/>
+                                </td>
+                                <td class="inv-c"><span t-field="line.quantity"/></td>
+                                <!-- Unit price AFTER the line discount: line total / quantity, so any
+                                     discount (percent or pricelist) shows; the list price is struck through under it. -->
+                                <t t-set="inv_net" t-value="line.price_subtotal / line.quantity if line.quantity else line.price_unit"/>
+                                <td class="inv-c">
+                                    <span t-esc="inv_net" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    <t t-if="line.discount and o.currency_id.compare_amounts(inv_net, line.price_unit) != 0">
+                                        <div class="inv-was">
+                                            <span t-field="line.price_unit"/>
+                                            <span class="inv-was-pct">خصم <t t-esc="'%g' % line.discount"/>%</span>
+                                        </div>
+                                    </t>
+                                </td>
+                                <td class="inv-c"><span t-field="line.price_subtotal"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- 4) totals -->
+                <table class="inv-totals">
+                    <t t-set="tax_totals" t-value="o.tax_totals"/>
+                    <t t-call="account.document_tax_totals"/>
+                </table>
+
+                <!-- 5) footer band -->
+                <table class="inv-foot">
+                    <tbody>
+                        <tr>
+                            <td class="inv-foot-note">
+                                <t t-set="inv_note" t-value="o.env['ir.config_parameter'].sudo().get_param('account_invoice_rtl_ar.footer_note')"/>
+                                <div t-if="inv_note" t-out="inv_note"/>
+                                <t t-set="inv_contact" t-value="' · '.join(x for x in (o.company_id.phone, o.company_id.mobile, o.company_id.email) if x)"/>
+                                <div class="inv-foot-contact" t-if="inv_contact">
+                                    للتواصل: <span dir="ltr" style="unicode-bidi:isolate;" t-out="inv_contact"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </xpath>
+    </template>
+</odoo>

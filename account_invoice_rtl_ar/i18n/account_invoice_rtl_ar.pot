@@ -1,0 +1,96 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_invoice_rtl_ar
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 13:11+0000\n"
+"PO-Revision-Date: 2026-12-28 13:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "اسم العميل"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "اسم المنتج"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "الإجمالي"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "الكمية"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "المنطقة"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "بيانات العميل"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "تاريخ الإصدار"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "خصم"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "رقم الهاتف"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "سعر القطعة"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "فاتورة"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "كود الصنف"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "كود الفاتورة"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "للتواصل:"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "م"
+msgstr ""
+
+#. module: account_invoice_rtl_ar
+#: model_terms:ir.ui.view,arch_db:account_invoice_rtl_ar.report_invoice_document_rtl
+msgid "هاتف:"
+msgstr ""
